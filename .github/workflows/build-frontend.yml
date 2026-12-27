@@ -2,8 +2,14 @@ name: Build Frontend
 
 on:
   push:
-    paths: "Frontend/**"
+    paths:
+      - "Frontend/**"
+      - ".github/workflows/build-frontend.yml"
+  pull_request:
+    paths:
+      - "Frontend/**"
   workflow_dispatch:
+
 jobs:
   build:
     defaults:
@@ -12,12 +18,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
       - name: Setup Node
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: Frontend/package-lock.json
       - name: Install Packages
-        run: npm ci --force
+        run: npm ci
       - name: Build
         run: npm run build
